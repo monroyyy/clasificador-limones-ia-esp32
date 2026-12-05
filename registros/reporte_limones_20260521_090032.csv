@@ -1,9 +1,0 @@
-Fecha,Hora,Evento,Maduros,Dañados,Verdes,Total
-2026-05-21,09:00:41,INICIO DE PRODUCCIÓN,0,0,0,0
-2026-05-21,09:00:48,Clasificado: Maduro,1,0,0,1
-2026-05-21,09:01:26,Clasificado: Verde,1,0,1,2
-2026-05-21,09:01:46,Clasificado: Verde,1,0,2,3
-2026-05-21,09:02:15,Clasificado: Maduro,2,0,2,4
-2026-05-21,09:02:54,Clasificado: Verde,2,0,3,5
-2026-05-21,09:02:58,SISTEMA PAUSADO,2,0,3,5
-2026-05-21,09:12:54,SISTEMA APAGADO,2,0,3,5
