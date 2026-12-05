@@ -1,0 +1,4 @@
+0 Dañado
+1 Verde
+2 Maduro
+3 nulo
