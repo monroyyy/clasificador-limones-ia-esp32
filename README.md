@@ -8,6 +8,7 @@
 [![TensorFlow](https://img.shields.io/badge/TensorFlow%20%2F%20Keras-MobileNetV2-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![OpenCV](https://img.shields.io/badge/OpenCV-Visi%C3%B3n%20Artificial-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
 [![ESP32](https://img.shields.io/badge/ESP32-Control%20Serial-E7352C?style=for-the-badge&logo=espressif&logoColor=white)](https://www.espressif.com/)
+[![CI](https://img.shields.io/github/actions/workflow/status/monroyyy/clasificador-limones-ia-esp32/ci.yml?branch=main&style=for-the-badge&label=Tests)](https://github.com/monroyyy/clasificador-limones-ia-esp32/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 
 [🎥 Ver video de funcionamiento en YouTube](https://youtube.com/shorts/j8CMerDksE0) • [📊 Diagrama de Flujo](docs/diagrama_flujo.md) • [🚀 Instalación y Uso](#-instalación-y-uso)
