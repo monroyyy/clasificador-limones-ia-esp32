@@ -38,6 +38,11 @@ Puedes ver el prototipo físico operando en tiempo real (tolva dosificadora, ban
 
 ## 📸 Capturas del Sistema y Entrenamiento
 
+### Panel de Control en Ejecución (`CustomTkinter` + `MobileNetV2`)
+<div align="center">
+  <img src="docs/assets/interfaz_panel.png" alt="Interfaz completa del Clasificador de Limones en ejecución" width="850"/>
+</div>
+
 ### Clasificación en Tiempo Real sobre la Banda
 | Limón Maduro (`100.0%`) | Limón Verde (`100.0%`) | Limón Dañado (`100.0%`) |
 | :---: | :---: | :---: |
@@ -64,13 +69,15 @@ Ver también la versión interactiva en Mermaid en [`docs/diagrama_flujo.md`](do
 
 ## ⚙️ Arquitectura y Protocolo Serial (PC ↔ ESP32)
 
-| Comando | Acción física en el prototipo | Cuándo se envía |
-| :---: | :--- | :--- |
-| `b'0'` | Posición de reposo / cerrar servos | Al finalizar los `10.0s` de desvío, al pulsar `DETENER` o al cerrar la app |
-| `b'1'` | Activar servo desviador — **Limón Dañado** | `2.0s` después de confirmar un limón dañado/podrido |
-| `b'2'` | Activar servo desviador — **Limón Maduro** | `2.0s` después de confirmar un limón maduro |
-| `b'3'` | Activar dispensador de tolva | Cada `6.0s` en modo `PLAY` mientras no haya servo ocupado |
-| *Sin comando* | **Limón Verde** continúa recto por la banda | Al confirmar un limón verde (aplica cooldown de `3.0s`) |
+El ESP32 controla los 3 servomotores a través de un driver **PCA9685** por I2C (`Adafruit_PWMServoDriver` a `50 Hz`, implementado en [`firmware/clasificador_esp32/clasificador_esp32.ino`](firmware/clasificador_esp32/clasificador_esp32.ino)):
+
+| Comando | Canal PCA9685 | Acción física en el prototipo | Cuándo se envía |
+| :---: | :---: | :--- | :--- |
+| `b'0'` | Canales 0 y 1 | Posición de reposo (`S1_MIN=320`, `S2_MIN=415`) | Al finalizar los `10.0s` de desvío, al pulsar `DETENER` o al cerrar la app |
+| `b'1'` | Canal 0 (`S1_MAX=450`) | Activar Servo 1 — **Limón Dañado** | `2.0s` después de confirmar un limón dañado/podrido |
+| `b'2'` | Canal 1 (`S2_MAX=500`) | Activar Servo 2 — **Limón Maduro** | `2.0s` después de confirmar un limón maduro |
+| `b'3'` | Canal 2 (`S3_ACTIVO=500`) | Activar Servo 3 — **Dispensador** (`600 ms` y regresa a `600`) | Cada `6.0s` en modo `PLAY` mientras no haya servo ocupado |
+| *Sin comando* | — | **Limón Verde** continúa recto por la banda | Al confirmar un limón verde (aplica cooldown de `3.0s`) |
 
 ---
 
@@ -84,7 +91,10 @@ proyecto/
 ├── README.md                       # Documentación principal del proyecto
 ├── docs/
 │   ├── diagrama_flujo.md           # Diagrama de flujo en Mermaid
-│   └── assets/                     # Capturas reales y diagrama de flujo en PNG
+│   └── assets/                     # Capturas reales, interfaz UI y diagrama de flujo en PNG
+├── firmware/
+│   └── clasificador_esp32/
+│       └── clasificador_esp32.ino  # Sketch Arduino/ESP32 con PCA9685 para los 3 servos
 ├── models/
 │   ├── keras_model.h5              # Modelo activo usado por clasificador.py (4 clases)
 │   ├── labels.txt                  # Etiquetas: Dañado, Verde, Maduro, nulo
@@ -95,6 +105,8 @@ proyecto/
 │   ├── crear_dataset_local.py      # Recolector con seguimiento de contornos para datasets/local
 │   ├── train_local.py              # Entrenamiento MobileNetV2 + Data Augmentation (datasets/train)
 │   └── entrenar_modelo_dinamico.py # Entrenamiento MobileNetV2 + Data Augmentation (datasets/local)
+├── tests/
+│   └── test_clasificador.py        # Pruebas unitarias (etiquetas, mapeo, CSV e inferencia)
 ├── reports/
 │   ├── reporte_dinamico.png        # Gráfica de precisión (entrenamiento/validación) en banda real
 │   └── reporte_entrenamiento.png   # Gráfica de precisión (entrenamiento/validación) dataset amplio
@@ -129,6 +141,11 @@ proyecto/
    python clasificador.py
    ```
    *(Si el ESP32 no está conectado en `COM3`, el sistema inicia automáticamente en **modo simulación** para probar cámara, modelo e interfaz.)*
+
+5. **Ejecutar las pruebas unitarias:**
+   ```bash
+   python -m unittest discover -s tests -v
+   ```
 
 ---
 
