@@ -1,0 +1,7 @@
+customtkinter
+matplotlib
+numpy
+opencv-python
+pillow
+pyserial
+tensorflow

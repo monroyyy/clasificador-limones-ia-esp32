@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Datasets pesados (se generan/almacenan localmente)
+datasets/
+*.zip
+*.heic
+
+# Archivos temporales y del sistema
+.DS_Store
+Thumbs.db
+*.log
