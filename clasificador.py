@@ -6,8 +6,12 @@ import customtkinter as ctk
 import cv2
 import numpy as np
 import serial
-from keras.layers import DepthwiseConv2D
-from keras.models import load_model
+try:
+    from tf_keras.layers import DepthwiseConv2D
+    from tf_keras.models import load_model
+except ImportError:
+    from keras.layers import DepthwiseConv2D
+    from keras.models import load_model
 from PIL import Image as PILImage
 from PIL import ImageOps, ImageTk
 
