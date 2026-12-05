@@ -4,7 +4,6 @@ import tempfile
 import unittest
 
 import numpy as np
-from keras.models import load_model
 
 import clasificador
 
@@ -57,7 +56,7 @@ class TestClasificadorLimones(unittest.TestCase):
         self.assertTrue(os.path.exists(clasificador.LABELS_PATH))
 
         etiquetas = clasificador.ClasificadorApp._cargar_etiquetas(clasificador.LABELS_PATH)
-        modelo = load_model(clasificador.MODEL_PATH, compile=False)
+        modelo = clasificador.cargar_modelo_compat(clasificador.MODEL_PATH)
 
         entrada = np.zeros((1, 224, 224, 3), dtype=np.float32)
         salida = modelo(entrada, training=False).numpy()

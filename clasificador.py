@@ -6,9 +6,27 @@ import customtkinter as ctk
 import cv2
 import numpy as np
 import serial
+from keras.layers import DepthwiseConv2D
 from keras.models import load_model
 from PIL import Image as PILImage
 from PIL import ImageOps, ImageTk
+
+
+class CompatDepthwiseConv2D(DepthwiseConv2D):
+    """Permite cargar modelos de Teachable Machine (Keras 2) en Keras 3+."""
+
+    def __init__(self, **kwargs):
+        kwargs.pop("groups", None)
+        super().__init__(**kwargs)
+
+
+def cargar_modelo_compat(ruta_modelo: str):
+    """Carga un modelo .h5 manteniendo compatibilidad entre Keras 2 y Keras 3."""
+    return load_model(
+        ruta_modelo,
+        compile=False,
+        custom_objects={"DepthwiseConv2D": CompatDepthwiseConv2D},
+    )
 
 # =========================================================
 # CONFIGURACIÓN DEL SISTEMA Y RUTAS
@@ -115,7 +133,7 @@ class ClasificadorApp(ctk.CTk):
             raise FileNotFoundError(f"No se encontró el modelo: {MODEL_PATH}")
 
         self.class_names = self._cargar_etiquetas(LABELS_PATH)
-        self.model = load_model(MODEL_PATH, compile=False)
+        self.model = cargar_modelo_compat(MODEL_PATH)
 
         self.cap = cv2.VideoCapture(CAMERA_INDEX)
         if not self.cap.isOpened():
